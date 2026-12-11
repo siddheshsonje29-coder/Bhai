@@ -242,6 +242,7 @@ The application is configured for **Vercel** with persistent **Turso/libSQL** st
    - Push the schema (`DATABASE_URL="libsql://..." npm run db:push`) and seed (`TURSO_DATABASE_URL="libsql://..." TURSO_AUTH_TOKEN="..." npm run db:seed`).
    - Add `GEMINI_API_KEY`, `GEMINI_PRIMARY_MODEL`, `GEMINI_FALLBACK_MODEL`, `DATABASE_URL`, `TURSO_DATABASE_URL`, and `TURSO_AUTH_TOKEN` in Vercel Project Settings and deploy.
 
+deployment link : https://bhai-tau.vercel.app/
 ---
 
 ## 16. Project Limitations
@@ -252,6 +253,24 @@ The application is configured for **Vercel** with persistent **Turso/libSQL** st
 - **Per-Instance Read Cache:** The 45-second `readCache` lives in Node memory per server instance; mutations immediately invalidate the executing instance's cache.
 
 ---
+
+## 17.Demo Video
+
+**Bhai – Agentic Study Orchestrator**
+
+Watch the complete 2–3 minute demonstration:
+
+[Watch Loom Demo]([YOUR_LOOM_SHARE_LINK](https://www.loom.com/share/cdef44542840440e943e8df7406e2320))
+
+The demonstration covers:
+- Student persona switching
+- Multi-tool AI orchestration
+- Pluto and Kabir artifact retrieval
+- Specialist agent delegation
+- Interactive Action Cards
+- Persistent study plan updates
+- Developer Trace
+- Simulated model fallback
 
 ## 17. License
 
