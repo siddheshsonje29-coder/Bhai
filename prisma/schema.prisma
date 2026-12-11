@@ -1,0 +1,104 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Student {
+  id                  String          @id
+  name                String
+  semester            Int
+  branch              String
+  university          String
+  avatar              String
+  weeklyReadingHours  Float
+  weeklyReadingTarget Float
+  studyStreak         Int
+  subjects            Subject[]
+  artifacts           AgentArtifact[]
+  studyTasks          StudyTask[]
+  exams               Exam[]
+}
+
+model Subject {
+  id        String              @id @default(cuid())
+  name      String
+  code      String
+  studentId String
+  student   Student             @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  materials MaterialProgress[]
+  modules   ModulePerformance[]
+
+  @@unique([studentId, name])
+  @@index([studentId])
+}
+
+model MaterialProgress {
+  id         String  @id @default(cuid())
+  type       String  // BH_NOTES | PYQ | VIVA | QBANK | LMR | SOLUTIONS
+  title      String
+  totalPages Int
+  readPages  Int
+  subjectId  String
+  subject    Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@index([subjectId])
+  @@index([subjectId, type])
+}
+
+model ModulePerformance {
+  id        String  @id @default(cuid())
+  module    String
+  quizScore Float
+  labScore  Float
+  subjectId String
+  subject   Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@index([subjectId])
+}
+
+model AgentArtifact {
+  id        String   @id @default(cuid())
+  agent     String   // PLUTO | KABIR | LILIC | UZI
+  type      String   // NOTE | QBANK | PYQ_PACK | VIVA_IMP | FORMULA_LIST | DOUBT | RULE_GUIDE
+  title     String
+  subject   String
+  content   String
+  createdAt DateTime @default(now())
+  studentId String
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([studentId])
+  @@index([studentId, subject])
+}
+
+model StudyTask {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  subject     String
+  dueDate     DateTime
+  status      String   @default("PENDING") // PENDING | IN_PROGRESS | COMPLETED
+  priority    String   @default("MEDIUM") // HIGH | MEDIUM | LOW
+  studentId   String
+  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+
+  @@index([studentId])
+  @@index([studentId, dueDate])
+}
+
+model Exam {
+  id        String   @id @default(cuid())
+  subject   String
+  examDate  DateTime
+  examType  String
+  studentId String
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([studentId])
+  @@index([studentId, examDate])
+}
